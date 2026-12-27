@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ranevisuals",
+  "version": "${version}",
+  "name": "Rane Visuals",
+  "description": "Кастомный неоновый HUD с FPS, координатами, направлением, сервером и пингом. Клавиша H — настройки.",
+  "authors": ["ranevisuals"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.ranevisuals.hud.RaneVisualsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "fabric-api": "*"
+  }
+}
