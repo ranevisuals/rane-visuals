@@ -25,15 +25,12 @@ public class HudRenderer {
 
     public static void onTick(MinecraftClient mc) {
         long now = System.currentTimeMillis();
-        int left = mc.options.attackKey.wasPressed();
-        for (int i = 0; i < left; i++) {
+        if (mc.options.attackKey.wasPressed()) {
             leftClicks.add(now);
         }
-        int right = mc.options.useKey.wasPressed();
-        for (int i = 0; i < right; i++) {
+        if (mc.options.useKey.wasPressed()) {
             rightClicks.add(now);
         }
-    }
 
     private static int countCps(Deque<Long> clicks, long now) {
         while (!clicks.isEmpty() && now - clicks.peekFirst() > 1000L) {
