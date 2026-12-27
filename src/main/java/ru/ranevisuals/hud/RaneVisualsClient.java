@@ -28,7 +28,7 @@ public class RaneVisualsClient implements ClientModInitializer {
         ));
 
         menuKeyShift = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.ranevisuals.menu",
+                                                                "key.ranevisuals.menu_shift",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
                 "category.ranevisuals"
