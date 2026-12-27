@@ -32,7 +32,7 @@ jobs:
           name: ranevisuals-jar
           path: build/libs/*.jar
 
-       - name: Publish release
+      - name: Publish release
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
