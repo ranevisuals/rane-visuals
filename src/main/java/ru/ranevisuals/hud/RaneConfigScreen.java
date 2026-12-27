@@ -27,11 +27,11 @@ public class RaneConfigScreen extends Screen {
         int s = 24;
         int i = 0;
 
-        addDrawableChild(btn(t("HUD-панель", cfg.hudEnabled), x, y + s * i++, W, 20, b -> toggle(c -> c.hudEnabled)));
-        addDrawableChild(btn(t("FPS", cfg.showFps), x, y + s * i++, W, 20, b -> toggle(c -> c.showFps)));
-        addDrawableChild(btn(t("Координаты", cfg.showCoords), x, y + s * i++, W, 20, b -> toggle(c -> c.showCoords)));
-        addDrawableChild(btn(t("Направление", cfg.showDirection), x, y + s * i++, W, 20, b -> toggle(c -> c.showDirection)));
-        addDrawableChild(btn(t("Сервер и пинг", cfg.showServer), x, y + s * i++, W, 20, b -> toggle(c -> c.showServer)));
+        addDrawableChild(btn(t("HUD-панель", cfg.hudEnabled), x, y + s * i++, W, 20, b -> toggle(c -> c.hudEnabled = !c.hudEnabled)));
+        addDrawableChild(btn(t("FPS", cfg.showFps), x, y + s * i++, W, 20, b -> toggle(c -> c.showFps = !c.showFps)));
+        addDrawableChild(btn(t("Координаты", cfg.showCoords), x, y + s * i++, W, 20, b -> toggle(c -> c.showCoords = !c.showCoords)));
+        addDrawableChild(btn(t("Направление", cfg.showDirection), x, y + s * i++, W, 20, b -> toggle(c -> c.showDirection = !c.showDirection)));
+        addDrawableChild(btn(t("Сервер и пинг", cfg.showServer), x, y + s * i++, W, 20, b -> toggle(c -> c.showServer = !c.showServer)));
 
         int bx = x + 20;
         int by = y + s * i;
