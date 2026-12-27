@@ -31,6 +31,7 @@ public class HudRenderer {
         if (mc.options.useKey.wasPressed()) {
             rightClicks.add(now);
         }
+    }
 
     private static int countCps(Deque<Long> clicks, long now) {
         while (!clicks.isEmpty() && now - clicks.peekFirst() > 1000L) {
