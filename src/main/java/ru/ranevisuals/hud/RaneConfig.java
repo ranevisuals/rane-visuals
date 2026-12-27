@@ -14,10 +14,19 @@ public class RaneConfig {
     public boolean showCoords = true;
     public boolean showDirection = true;
     public boolean showServer = true;
+    public boolean showClock = true;
+    public boolean showHealth = true;
+    public boolean showKeystrokes = true;
+    public boolean showCps = true;
 
     public int accentColor = 0xFF00E5FF;
     public int x = 8;
     public int y = 8;
+    public int keysX = 8;
+    public int keysY = 90;
+    public int cpsX = 8;
+    public int cpsY = 150;
+    public int activePos = 0;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("ranevisuals.json");
