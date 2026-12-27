@@ -6,9 +6,12 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class RaneVisualsClient implements ClientModInitializer {
     public static final String MOD_ID = "ranevisuals";
+    public static final Logger LOGGER = LoggerFactory.getLogger("ranevisuals");
 
     private static KeyBinding menuKey;
     private static KeyBinding menuKeyShift;
