@@ -11,6 +11,7 @@ public class RaneVisualsClient implements ClientModInitializer {
     public static final String MOD_ID = "ranevisuals";
 
     private static KeyBinding menuKey;
+    private static KeyBinding menuKeyShift;
 
     @Override
     public void onInitializeClient() {
@@ -23,8 +24,22 @@ public class RaneVisualsClient implements ClientModInitializer {
                 "category.ranevisuals"
         ));
 
+        menuKeyShift = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.ranevisuals.menu",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                "category.ranevisuals"
+        ));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            boolean pressed = false;
             while (menuKey.wasPressed()) {
+                pressed = true;
+            }
+            while (menuKeyShift.wasPressed()) {
+                pressed = true;
+            }
+            if (pressed) {
                 client.setScreen(new RaneConfigScreen());
             }
         });
