@@ -12,7 +12,15 @@ import java.util.List;
 public class HudRenderer {
 
     public static void register() {
-        HudRenderCallback.EVENT.register((ctx, tickCounter) -> render(ctx));
+        HudRenderCallback.EVENT.register((ctx, tickCounter) -> safeRender(ctx));
+    }
+
+    private static void safeRender(DrawContext ctx) {
+        try {
+            render(ctx);
+        } catch (Exception e) {
+            RaneVisualsClient.LOGGER.error("Rane Visuals HUD error", e);
+        }
     }
 
     private record Line(String text, int color) {
